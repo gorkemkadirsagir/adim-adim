@@ -1,0 +1,133 @@
+rules_version = '2';
+// Adım Adım güvenlik kuralları
+// - Okulu yönetici e-posta hesabıyla kurar; kurum verisi kurumlar/{yöneticiUid} altında durur.
+// - Diğer telefonlar anonim oturumla, yöneticinin ürettiği tek kullanımlık katılım koduyla
+//   kurumlar/{k}/uyeler/{uid} kaydı açar. Yalnızca yönetici ve üye telefonlar o okulu görür.
+// - Bir okul başka bir okulun hiçbir verisine erişemez. Tanımlanmayan her yol kapalıdır.
+// - Yazılan her belge alan adı, tür ve boyut olarak doğrulanır.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function sahip(k) {
+      return request.auth != null && request.auth.uid == k
+        && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+    function uye(k) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/kurumlar/$(k)/uyeler/$(request.auth.uid));
+    }
+    function erisim(k) {
+      return sahip(k) || uye(k);
+    }
+    function metin(v, en) {
+      return v is string && v.size() <= en;
+    }
+    function tamsayi(v, alt, ust) {
+      return v is int && v >= alt && v <= ust;
+    }
+    function hash(v) {
+      return v is string && v.size() == 64;
+    }
+    function veri() {
+      return request.resource.data;
+    }
+
+    // Katılım kodları: 8 karakter, en çok 15 dk geçerli. Yalnızca kodu bilen tek tek okuyabilir (liste yok).
+    match /kodlar/{kod} {
+      allow get: if request.auth != null;
+      allow list, update: if false;
+      allow create: if kod.size() == 8 && erisim(veri().k)
+        && veri().keys().hasOnly(['k', 'son'])
+        && veri().son is timestamp
+        && veri().son > request.time
+        && veri().son < request.time + duration.value(16, 'm');
+      // Kod, yeni üye kaydıyla aynı anda silinir; ya da okul tarafından silinebilir.
+      allow delete: if request.auth != null && (erisim(resource.data.k)
+        || getAfter(/databases/$(database)/documents/kurumlar/$(resource.data.k)/uyeler/$(request.auth.uid)).data.kod == kod);
+    }
+
+    match /kurumlar/{k} {
+      allow read: if erisim(k);
+      allow create, update: if sahip(k)
+        && veri().keys().hasOnly(['ad', 'olusturma', 'surum'])
+        && metin(veri().ad, 80) && veri().ad.size() > 0;
+      allow delete: if sahip(k);   // yönetici okulu tamamen silebilir (KVKK silme hakkı)
+
+      match /ayar/{belge} {
+        allow read: if erisim(k);
+        allow create, update: if erisim(k) && belge == 'genel'
+          && veri().keys().hasOnly(['pin', 'tuz', 'sesli', 'acik', 'hiz', 'ses'])
+          && hash(veri().pin) && metin(veri().tuz, 40)
+          && (!('sesli' in veri()) || veri().sesli is bool)
+          && (!('acik' in veri()) || veri().acik is bool)
+          && (!('hiz' in veri()) || (veri().hiz is number && veri().hiz >= 0.5 && veri().hiz <= 1.5))
+          && (!('ses' in veri()) || metin(veri().ses, 120));
+        allow delete: if sahip(k);
+      }
+
+      // Bağlı telefonlar. Bir telefon geçerli ve süresi dolmamış bir kodla kendini ekler
+      // (kod aynı işlemde silinmek zorunda: tek kullanımlık). Okul telefonu listeden çıkarabilir.
+      match /uyeler/{uid} {
+        allow read, delete: if erisim(k) || (request.auth != null && request.auth.uid == uid);
+        allow update: if false;
+        allow create: if request.auth != null && request.auth.uid == uid
+          && request.auth.token.firebase.sign_in_provider == 'anonymous'
+          && veri().keys().hasOnly(['ad', 'kod', 't'])
+          && metin(veri().ad, 40) && veri().ad.size() > 0
+          && metin(veri().kod, 8) && veri().t is int
+          && get(/databases/$(database)/documents/kodlar/$(veri().kod)).data.k == k
+          && get(/databases/$(database)/documents/kodlar/$(veri().kod)).data.son > request.time
+          && !existsAfter(/databases/$(database)/documents/kodlar/$(veri().kod));
+      }
+
+      match /ogretmenler/{id} {
+        allow read, delete: if erisim(k);
+        allow create, update: if erisim(k) && metin(id, 24)
+          && veri().keys().hasOnly(['ad', 'pin', 't'])
+          && metin(veri().ad, 60) && veri().ad.size() > 0
+          && hash(veri().pin) && veri().t is int;
+      }
+
+      match /ogrenciler/{id} {
+        allow read, delete: if erisim(k);
+        allow create, update: if erisim(k) && metin(id, 24)
+          && veri().keys().hasOnly(['ad', 'tid', 'renk', 'xp', 'not', 't', 'pin', 'sesli', 'dersler'])
+          && metin(veri().ad, 60) && veri().ad.size() > 0
+          && (veri().tid == null || veri().tid is int)
+          && tamsayi(veri().renk, 0, 7)
+          && tamsayi(veri().xp, 0, 1000000)
+          && metin(veri().not, 2000)
+          && veri().t is int
+          && hash(veri().pin)
+          && (!('sesli' in veri()) || veri().sesli is bool)
+          && (!('dersler' in veri()) || (veri().dersler is map && veri().dersler.size() <= 100));
+      }
+
+      match /oturumlar/{id} {
+        allow read, delete: if erisim(k);
+        allow create: if erisim(k) && metin(id, 24)
+          && veri().keys().hasOnly(['o', 'm', 'd', 'y', 'n', 'xp', 't'])
+          && veri().o is int && metin(veri().m, 20)
+          && tamsayi(veri().n, 1, 50) && tamsayi(veri().d, 0, veri().n) && tamsayi(veri().y, 0, veri().n)
+          && tamsayi(veri().xp, 0, 1000) && veri().t is int;
+        allow update: if false;
+      }
+
+      match /cevaplar/{id} {
+        allow read, delete: if erisim(k);
+        allow create: if erisim(k) && metin(id, 24)
+          && veri().keys().hasOnly(['o', 'm', 'q', 'r', 'y', 't'])
+          && veri().o is int && metin(veri().m, 20)
+          && tamsayi(veri().q, 0, 50) && tamsayi(veri().r, 0, 2)
+          && veri().y is list && veri().y.size() <= 3
+          && veri().t is int;
+        allow update: if false;
+      }
+    }
+
+    // Tanımlanmayan her yol kapalı.
+    match /{belge=**} {
+      allow read, write: if false;
+    }
+  }
+}
