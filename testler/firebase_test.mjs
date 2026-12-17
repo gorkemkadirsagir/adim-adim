@@ -38,7 +38,6 @@ const sonuc = []; let gecen = 0, kalan = 0;
 const kontrol = (ad, kosul, ayrinti = '') => { (kosul ? gecen++ : kalan++); sonuc.push(`${kosul ? 'GEÇTİ ' : 'KALDI '} ${ad}${ayrinti ? '  — ' + ayrinti : ''}`); };
 const adim = async (ad, f) => { try { await f(); } catch (e) { kalan++; sonuc.push(`HATA   ${ad} — ${e.message}`); } };
 
-// Sayfaya yardımcılar: ekran işlemleri (__T) + sunucudan doğrudan okuma (__S, uygulamanın kendi Firebase örneği)
 const kur = () => ev(`(async () => {
   window.__olay = window.__olay || [];
   if (!Bulut.__sarili) { const o = Bulut.esitle; Bulut.esitle = function (db, s) { window.__db = db; return o.call(this, db, s); }; Bulut.__sarili = true; }
@@ -64,14 +63,12 @@ const kur = () => ev(`(async () => {
     async belge(...p) { const s = await F.getDocFromServer(F.doc(fs, ...p)); return s.exists() ? s.data() : null; } };
   return true; })()`);
 
-// ================= 0. Durum =================
 const durum = await ev(`({ yon: !!(window.Bulut && Bulut.yonetici), h: (document.querySelector('#app h1, #app h2') || {}).textContent })`);
 if (!durum.yon || durum.h !== 'Yönetim dosyası') { console.log('Hazır değil:', JSON.stringify(durum)); process.exit(2); }
 await kur();
 kontrol('Yönetici hesabıyla oturum açık, Yönetim ekranı hazır', true);
 const once = { ogr: (await T('return (await S.kol("ogrenciler")).length')), ogrt: (await T('return (await S.kol("ogretmenler")).length')) };
 
-// ================= 1. Ekleme =================
 let tid, sid, silId;
 await adim('ekleme', async () => {
   await T(`T.c('[data-a=tab][data-x="1"]'); T.c('[data-a=ogrtekle]'); T.set('tad', ${JSON.stringify(T_AD)}); T.set('tpin', '${TP}'); T.c('[data-a=ogrtKaydet]')`);
@@ -114,7 +111,6 @@ await adim('katılım kodu ve bağlı telefonlar', async () => {
   await T(`T.c('[data-a=kodKapat]')`);
 });
 
-// ================= 2. Öğrenci ve öğretmen =================
 let soruSay = 0, ilk = 0, ipucu = 0;
 await adim('öğrenci dersi ve testi', async () => {
   await T(`T.giris(); T.c('[data-x=ogrsec]'); T.c('[data-a=ana][data-x="${sid}"]'); T.pin('${SP2}')`);
@@ -151,7 +147,6 @@ await adim('öğretmen paneli ve not', async () => {
   await T('T.giris()');
 });
 
-// ================= 3. Kalıcılık =================
 await adim('yeniden yükleme', async () => {
   await ev('AndroidTTS.yenile(), true'); await bekle(10000);
   const h = await ev(`(document.querySelector('#app h1, #app h2') || {}).textContent`);
@@ -162,7 +157,6 @@ await adim('yeniden yükleme', async () => {
   await T('T.giris()');
 });
 
-// ================= 4. Temizlik =================
 await adim('temizlik', async () => {
   const sil = await T(`const { F, fs, kid } = S; const b = F.writeBatch(fs); let n = 0;
     for (const x of (await S.kol('oturumlar')).filter(x => x.o === ${sid})) { b.delete(F.doc(fs, 'kurumlar', kid, 'oturumlar', x.id)); n++; }

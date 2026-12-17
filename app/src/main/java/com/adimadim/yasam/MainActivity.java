@@ -26,10 +26,6 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
-/**
- * Adım Adım uygulamasını (assets/index.html) telefonda çalıştırır.
- * Veriler telefonda saklanır; sesli okuma telefonun Türkçe sesiyle yapılır.
- */
 public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
 
     private static final String TAG = "AdimAdim";
@@ -43,7 +39,6 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         super.onCreate(savedInstanceState);
         tts = new TextToSpeech(this, this);
 
-        // Debug derlemede chrome://inspect ile sayfa incelenebilsin.
         if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
 
         web = new WebView(this);
@@ -53,7 +48,6 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setTextZoom(100);
-        // İnternet yoksa önbellekteki Firebase kütüphanesiyle açılır; veriler cihazdaki Firestore önbelleğinden gelir.
         s.setCacheMode(cevrimici() ? WebSettings.LOAD_DEFAULT : WebSettings.LOAD_CACHE_ELSE_NETWORK);
         web.addJavascriptInterface(new Kopru(), "AndroidTTS");
         web.setWebViewClient(new WebViewClient() {
@@ -86,7 +80,6 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 Log.w(TAG, "Yükleme hatası " + err.getErrorCode() + " " + err.getDescription() + " → " + req.getUrl());
             }
         });
-        // Sayfadaki console.log / hata mesajlarını logcat'e "AdimAdim" etiketiyle yazar.
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public boolean onConsoleMessage(ConsoleMessage m) {
@@ -140,7 +133,6 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         }
     }
 
-    /** Sayfadaki sesli okuma isteklerini telefonun Türkçe sesine iletir. */
     private class Kopru {
         @JavascriptInterface
         public void yenile() {

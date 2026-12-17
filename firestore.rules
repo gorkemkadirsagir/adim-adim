@@ -1,10 +1,4 @@
 rules_version = '2';
-// Adım Adım güvenlik kuralları
-// - Okulu yönetici e-posta hesabıyla kurar; kurum verisi kurumlar/{yöneticiUid} altında durur.
-// - Diğer telefonlar anonim oturumla, yöneticinin ürettiği tek kullanımlık katılım koduyla
-//   kurumlar/{k}/uyeler/{uid} kaydı açar. Yalnızca yönetici ve üye telefonlar o okulu görür.
-// - Bir okul başka bir okulun hiçbir verisine erişemez. Tanımlanmayan her yol kapalıdır.
-// - Yazılan her belge alan adı, tür ve boyut olarak doğrulanır.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -51,7 +45,7 @@ service cloud.firestore {
       allow create, update: if sahip(k)
         && veri().keys().hasOnly(['ad', 'olusturma', 'surum'])
         && metin(veri().ad, 80) && veri().ad.size() > 0;
-      allow delete: if sahip(k);   // yönetici okulu tamamen silebilir (KVKK silme hakkı)
+      allow delete: if sahip(k);
 
       match /ayar/{belge} {
         allow read: if erisim(k);
@@ -125,7 +119,6 @@ service cloud.firestore {
       }
     }
 
-    // Tanımlanmayan her yol kapalı.
     match /{belge=**} {
       allow read, write: if false;
     }

@@ -34,7 +34,6 @@ const sonuc = []; let gecen = 0, kalan = 0;
 const kontrol = (ad, kosul, ayrinti = '') => { (kosul ? gecen++ : kalan++); sonuc.push(`${kosul ? 'GEÇTİ ' : 'KALDI '} ${ad}${ayrinti ? '  — ' + ayrinti : ''}`); };
 const adim = async (ad, f) => { try { await f(); } catch (e) { kalan++; sonuc.push(`HATA   ${ad} — ${e.message}`); } };
 
-// ---- sayfaya yardımcılar ----
 await ev(`(() => {
   window.__yaz = 0; window.__konus = [];
   window.Bulut = Object.assign(Object.create(null), { esitle(db) { window.__db = db; window.__yaz++; }, get yonetici() { return false; }, get eposta() { return ''; },
@@ -55,7 +54,6 @@ await ev(`(() => {
   return true; })()`);
 const T = (kod) => ev(`(() => { const T = window.__T; ${kod} })()`);
 
-// ================= 1. Kurulum ve yönetici =================
 await adim('kurulum', async () => {
   await ev(`AdimApp.veriYuklendi({ayar:{pin:null,tuz:'',sesli:true,acik:false}, ogretmen:[], ogrenci:[], cevap:[], oturum:[], ders:{}})`);
   kontrol('Boş veride kurulum ekranı açılıyor', (await T('return T.txt()')).includes('Kuruluma hoş geldiniz'));
@@ -102,7 +100,6 @@ await adim('yönetici ayarları', async () => {
   kontrol('Yönetimden çıkış giriş ekranına döner', (await T('return T.h()')) === 'Adım Adım');
 });
 
-// ================= 2. Öğrenci: gerçek dokunuşla giriş, ders, test =================
 await adim('öğrenci girişi (gerçek dokunuş)', async () => {
   const k = await ev(`(() => { const r = document.querySelector('[data-x=ogrsec]').getBoundingClientRect(); return {x: r.x + r.width/2, y: r.y + r.height/2, dpr: devicePixelRatio, ih: innerHeight}; })()`);
   const ust = 1506 - Math.round(k.ih * k.dpr);           // WebView'in ekrandaki üst kenarı
@@ -152,7 +149,6 @@ await adim('ders ve test', async () => {
   await T(`T.giris()`);
 });
 
-// ================= 3. Öğretmen =================
 await adim('öğretmen paneli', async () => {
   await T(`T.c('[data-x=ogrgiris]'); T.c('[data-a=ogrsecT]'); T.pin('5678')`);
   kontrol('Öğretmen şifresiyle sınıf defteri açılır', (await T('return T.h()')) === 'Sınıf defteri');
@@ -168,7 +164,6 @@ await adim('öğretmen paneli', async () => {
   await T(`T.giris()`);
 });
 
-// ================= 4. Kenar durumlar =================
 await adim('yönetici öğrenci şifresini değiştirir', async () => {
   await T(`T.c('[data-x=yongiris]'); T.pin('1234'); T.c('[data-a=tab][data-x="2"]'); T.c('[data-a=ogrPinDeg]'); T.set('opin','4321'); T.c('[data-a=ogrPinKaydet]')`);
   kontrol('Yeni öğrenci şifresi gösterilir', (await T('return T.modal()')).includes('4321'));
@@ -201,6 +196,5 @@ console.log(`\nToplam: ${gecen} geçti, ${kalan} kaldı/hata`);
 console.log('Sayfa hataları (JS istisnaları):', sayfaHatalari.length ? '\n  ' + sayfaHatalari.join('\n  ') : 'yok');
 console.log('Ekran görüntüleri:', OUT);
 
-// temizlik: kilidi kaldır ve sayfayı gerçek haline yeniden yükle (bellek içi test verisi silinir)
 await ev(`(() => { try { localStorage.removeItem('adim-kilit'); } catch (e) {} AndroidTTS.yenile(); return true; })()`).catch(() => {});
 ws.close(); adb('forward', '--remove', 'tcp:9333');

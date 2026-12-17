@@ -8,11 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grandstander:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
 <style>
-/* VOICE: sabırlı bir öğretmen gibi; kısa cümle, büyük hedef, bol nefes
-   IDEA: bir resimli çocuk kitabındaki mahalle: ev, okul ve park, çarşı, sağlık ocağı, durak
-   PICTURE: elle çizilmiş mahalle panoraması; her ders kendi mekânının sahnesinde geçer
-   COLOUR/TYPE: kum zemin, gece mavisi mürekkep; kiremit, hardal, deniz yeşili, erik; Grandstander + Atkinson Hyperlegible
-   LAYOUT: tek sütun uygulama; ilerleme bir otobüs hattı, ödüller bir pul albümü, öğretmen paneli bir sınıf defteri */
 :root{color-scheme:light dark;--bg:light-dark(#F4E9D8,#172031);--card:light-dark(#FFFBF3,#212C42);--ink:light-dark(#1F2A44,#F3EADB);--mute:light-dark(#5E6678,#B8B2A6);--line:light-dark(#E3D4BC,#33405A);--kir:#D2663F;--har:#E5A93B;--den:#2B7A78;--eri:#6C4A7E;--gok:#3F75A8;--yap:#5B9A4B}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -23,7 +18,6 @@ button,input,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>
-/* Android uygulamasında sesli okuma telefonun kendi Türkçe sesiyle yapılır */
 window.SS = () => window.speechSynthesis;
 window.UTT = window.SpeechSynthesisUtterance;
 if (window.AndroidTTS) {
@@ -59,7 +53,6 @@ h3.bas{font-size:24px;margin:26px 0 12px}
 <main id="app"><h1 style="text-align:center;margin-top:40px;font-size:44px">Adım Adım</h1><p style="text-align:center">Mahalle hazırlanıyor…</p></main>
 
 <style>
-/* Panorama ve tabelalar */
 .pano{overflow-x:auto;border:2.5px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 var(--ink);background:#CFE9EC;scrollbar-width:none}
 .pano::-webkit-scrollbar{display:none}
 .pano svg{display:block;height:clamp(250px,40vw,330px);width:auto;max-width:none}
@@ -81,7 +74,6 @@ h3.bas{font-size:24px;margin:26px 0 12px}
 </style>
 
 <style>
-/* Ders kartları, sahneler, otobüs hattı */
 .dersler{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
 .kp{display:flex;align-items:stretch;width:100%;text-align:left;padding:0;border:2.5px solid #1F2A44;border-radius:20px;background:var(--card);box-shadow:0 5px 0 #1F2A44;overflow:hidden;cursor:pointer;transition:transform .1s}
 .kp:active{transform:translateY(4px);box-shadow:0 1px 0 #1F2A44}
@@ -117,7 +109,6 @@ h3.bas{font-size:24px;margin:26px 0 12px}
 </style>
 
 <style>
-/* Pul albümü (seviyeler) */
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:18px}
 .pul2{position:relative;padding:12px;background:#FFFBF3;-webkit-mask:radial-gradient(circle,transparent 5px,#000 5.5px) -9px -9px/18px 18px,linear-gradient(#000 0 0) content-box;mask:radial-gradient(circle,transparent 5px,#000 5.5px) -9px -9px/18px 18px,linear-gradient(#000 0 0) content-box}
 .pul2 .ic{border:2.5px solid #1F2A44;background:var(--c);color:var(--t);padding:12px 8px 10px;text-align:center;height:100%;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -132,7 +123,6 @@ h3.bas{font-size:24px;margin:26px 0 12px}
 </style>
 
 <style>
-/* Sınıf defteri (öğretmen ve yönetici) */
 .defter-bas{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding-left:46px}
 .defter-bas h2{font-size:clamp(26px,5.6vw,34px)}
 .sekmeler{display:flex;gap:4px;overflow-x:auto;padding:0 4px;margin-left:46px}
@@ -154,7 +144,6 @@ h3.bas{font-size:24px;margin:26px 0 12px}
 @media(max-width:520px){.bilet .koc{width:96px}.bilet::before,.bilet::after{left:82px}.kp .sah{width:92px}.kp .sah .em{font-size:46px}.balon{margin-left:0;margin-top:62px}.balon::before,.balon::after{display:none}.rehber{top:-4px}}
 </style>
 <style>
-/* Yumuşak, çerçevesiz tasarım katmanı */
 #manzara{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
 #manzara svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #manzara::after{content:"";position:absolute;inset:0;background:light-dark(transparent,rgba(14,20,34,.78))}
@@ -222,7 +211,6 @@ const DUNYA = {
   yol:{ad:'Durak ve Yol',uzun:'Yolda ve otobüste',em:'🚏',renk:'#E5A93B',s:'s-yol',bg:'yol'}
 };
 
-/* İlerleme hattında konuya özel yolcu ve hedef: [ilerleyen, ters çevir, açıklama, hedef] */
 const HAT = {
  kart:['💳',0,'kart makineye ilerliyor','🏧'], otobus:['🚌',1,'otobüs durağa ilerliyor','🚏'], yaya:['🚶',1,'karşı kaldırıma yürüyorsun','✅'],
  el:['🧼',0,'sabun temiz ellere ilerliyor','👐'], dis:['🪥',0,'fırça parlak dişlere ilerliyor','😁'], giyin:['👕',0,'kıyafetler aynaya ilerliyor','🪞'],
@@ -249,7 +237,6 @@ const tarih = t => new Date(t).toLocaleString('tr-TR', {day:'numeric', month:'sh
 const ph = (ad, st='') => `<i class="ph-duotone ph-${ad}" aria-hidden="true" ${st?`style="${st}"`:''}></i>`;
 const em = (e, st='') => `<span class="em" aria-hidden="true" ${st?`style="${st}"`:''}>${e}</span>`;
 
-/* ---------------- veri (bulut) ---------------- */
 const bosDb = () => ({ayar:{pin:null, tuz:'', sesli:true, acik:false}, ogretmen:[], ogrenci:[], cevap:[], oturum:[], ders:{}});
 let db = bosDb();
 try { localStorage.removeItem('adimadim-v1'); localStorage.removeItem('adimadim-v2'); } catch(e) {}
@@ -263,7 +250,6 @@ function sha256(m){ const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c
   H = H.map((x,k) => (x + [a,bb,c,dd,e,f,g,h][k]) | 0); }
  return H.map(x => (x>>>0).toString(16).padStart(8,'0')).join(''); }
 const pinH = p => sha256(db.ayar.tuz + ':' + p);
-/* deneme kilidi: 5 yanlıştan sonra 30 sn, her seferinde iki katı */
 let yanlisSay = 0, kilitSon = 0, kilitSure = 30; try { [kilitSon, kilitSure] = JSON.parse(localStorage.getItem('adim-kilit')) || [0, 30]; } catch(e) {}
 const kilitYaz = () => { try { localStorage.setItem('adim-kilit', JSON.stringify([kilitSon, kilitSure])); } catch(e) {} };
 const kilitKalan = () => Math.max(0, Math.ceil((kilitSon - Date.now())/1000));
@@ -278,8 +264,6 @@ const oturumlar = id => db.oturum.filter(t => t.o === id).sort((a,b) => b.t - a.
 const bitti = (o,m) => !!db.ders[o + ':' + m];
 const kilitli = (o,m) => !db.ayar.acik && sevBul(o.xp).no < m.acilis;
 
-/* ---------------- ses ---------------- */
-/* Ses: cihazdaki en doğal Türkçe sesi seçer (Edge "Natural", Chrome "Google Türkçe", Apple "Yelda"...). Ücretsiz, internet servisi gerektirmez. */
 let sesListe = [];
 function sesPuan(v){ const n = v.name; let p = 0; if (/Telefon/.test(n)) p += 100; if (/natural|neural/i.test(n)) p += 100; if (/online/i.test(n)) p += 40; if (/google/i.test(n)) p += 80; if (/emel|yelda|seda|filiz|ahmet|cem/i.test(n)) p += 30; if (/tolga/i.test(n)) p -= 20; if (v.localService === false) p += 5; return p; }
 function sesleriYukle(){ try { sesListe = SS().getVoices().filter(v => /^tr/i.test(v.lang)).sort((a,b) => sesPuan(b) - sesPuan(a)); } catch(e) { sesListe = []; } return sesListe; }
@@ -303,7 +287,6 @@ function sus(){ try { clearTimeout(konusZaman); SS().cancel(); } catch(e) {} }
 let AC; function ton(a,b){ try { AC = AC || new AudioContext(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.type='triangle'; o.frequency.setValueAtTime(a,t); o.frequency.linearRampToValueAtTime(b,t+.18); g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+.32); o.connect(g).connect(AC.destination); o.start(); o.stop(t+.34); } catch(e) {} }
 const sesDogru = () => ton(523,784), sesYanlis = () => ton(330,294);
 
-/* ---------------- konfeti ---------------- */
 const cv = document.getElementById('konfeti'), cx = cv.getContext('2d'); let anim = 0;
 function konfeti(n=40){ if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; cv.width = innerWidth; cv.height = innerHeight; const r = ['#D2663F','#E5A93B','#2B7A78','#6C4A7E','#3F75A8','#5B9A4B'];
   const p = Array.from({length:n}, () => ({x:Math.random()*cv.width, y:-20-Math.random()*cv.height*.3, v:2+Math.random()*4, a:Math.random()*6, s:Math.random()*.2-.1, c:r[Math.random()*6|0], k:Math.random()<.5}));
@@ -311,7 +294,6 @@ function konfeti(n=40){ if (matchMedia('(prefers-reduced-motion:reduce)').matche
   const f = t => { cx.clearRect(0,0,cv.width,cv.height); const k = (t-t0)/1800; if (k > 1) return; p.forEach(q => { q.y += q.v; q.x += Math.sin(q.y/30)*1.5; q.a += q.s; cx.save(); cx.translate(q.x,q.y); cx.rotate(q.a); cx.globalAlpha = 1-k*.6; cx.fillStyle = q.c; cx.strokeStyle = '#1F2A44'; cx.lineWidth = 1.5; if (q.k) { cx.beginPath(); cx.arc(0,0,6,0,7); cx.fill(); cx.stroke(); } else { cx.fillRect(-5,-8,10,16); cx.strokeRect(-5,-8,10,16); } cx.restore(); }); anim = requestAnimationFrame(f); };
   anim = requestAnimationFrame(f); }
 
-/* ---------------- parçalar ---------------- */
 const btn = (yazi, k, a, x='', ikon='', ek='') => `<button class="b ${k}" data-a="${a}" data-x="${esc(x)}" ${ek}>${ikon?ph(ikon):''}<span>${yazi}</span></button>`;
 const yuv = (ikon, k, a, et, x='') => `<button class="b yuv ${k}" data-a="${a}" data-x="${esc(x)}" aria-label="${et}" title="${et}">${ph(ikon)}</button>`;
 const ust = (b, alt, sag='') => `<div class="ust">${yuv('arrow-left','k-ink','geri','Geri')}<div class="ust-b"><h2>${b}</h2>${alt?`<p>${alt}</p>`:''}</div>${sag}</div>`;
@@ -325,7 +307,6 @@ const mini = d => `<span class="mini">${[0,1,2,3,4,5].map(i => `<i>${d[i]!=null?
 function grafik(d, c){ if (!d.length) return ''; const W=600,H=190,l=46,u=14,a=22,w=W-l-14,h=H-u-a; const p = d.map((v,i) => [l+(d.length>1?w*i/(d.length-1):w/2), u+h*(1-v)]);
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Başarı grafiği">${[0,.5,1].map(v => `<line x1="${l}" x2="${l+w}" y1="${u+h*(1-v)}" y2="${u+h*(1-v)}" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="6 6" stroke-width="2"/><text x="0" y="${u+h*(1-v)+5}" font-size="15" fill="currentColor" opacity=".65">%${v*100}</text>`).join('')}<polyline points="${p.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${p.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="8" fill="#FFFBF3" stroke="#1F2A44" stroke-width="3"/>`).join('')}</svg>`; }
 
-/* ---------------- mahalle panoraması (özel çizim) ---------------- */
 const etiket = (x, y, t) => `<g class="tab"><rect class="pin" x="${x - t.length*6.4 - 16}" y="${y}" width="${t.length*12.8 + 32}" height="40" rx="20" fill="#FFFBF3" stroke="#1F2A44" stroke-width="3"/><text x="${x}" y="${y+27}" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="800" font-size="20" fill="#1F2A44">${t}</text></g>`;
 function panorama(sec){ const on = d => sec===d?'on':''; const S = 'stroke="#1F2A44" stroke-width="3"', S2 = 'stroke="#1F2A44" stroke-width="2.5"';
  const yer = (k, x, ic) => `<g class="place ${on(k)}" data-a="dunya" data-x="${k}" transform="translate(${x},0)" tabindex="0" role="button" aria-label="${DUNYA[k].ad}"><rect x="0" y="40" width="240" height="290" fill="transparent"/>${ic}</g>`;
@@ -439,7 +420,6 @@ function panorama(sec){ const on = d => sec===d?'on':''; const S = 'stroke="#1F2
 </svg>`; }
 const pano = sec => `<div class="pwrap"><button class="pok sol" data-a="kay" data-x="-1" aria-label="Sokakta geri git"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pano">${panorama(sec)}</div><button class="pok sag" data-a="kay" data-x="1" aria-label="Sokakta ilerle"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
 
-/* ---------------- mekâna göre yumuşak manzara (özel çizim, desen yok) ---------------- */
 const MZ = {
  sehir:{g:['#CDE7EE','#F7EFE2'],u:'#F6D488',f:'#DCE9D6',n:'#C7DEBA',z:'#B7D4A6',t:'kasaba'},
  ev:{g:['#F8DDC6','#FFF6EB'],u:'#F5C77E',f:'#F2E0CC',n:'#EACBAA',z:'#E0BC97',t:'ev'},
@@ -471,7 +451,6 @@ function manzaraSvg(d){ const m = MZ[d] || MZ.sehir; const Y = 700;
 let sonManzara = '';
 function manzara(d){ if (d === sonManzara) return; sonManzara = d; document.getElementById('manzara').innerHTML = manzaraSvg(d); }
 
-/* ---------------- gezinme ---------------- */
 let yigin = [{s:'baglan'}], modal = null, pinGir = '', pinHata = false, pinSay = 0;
 const simdi = () => yigin[yigin.length-1];
 const git = v => { sus(); yigin.push(v); ciz(true); };
@@ -482,7 +461,6 @@ function ciz(yeni){ const v = simdi(); const op = document.querySelector('.pano'
   document.body.dataset.d = v.d || 'sehir'; manzara(v.d || 'sehir'); const np = document.querySelector('.pano'); if (np) { np.style.scrollBehavior = 'auto'; np.scrollLeft = v.px || 0; np.style.scrollBehavior = ''; np.addEventListener('scroll', () => { v.px = np.scrollLeft; }, {passive:true}); } if (yeni) { scrollTo(0,0); v.ac && v.ac(); } }
 const kunye = v => '';
 
-/* ---------------- ekranlar ---------------- */
 const E = {};
 
 const AUTH_HATA = {'auth/invalid-credential':'E-posta veya şifre yanlış.','auth/wrong-password':'E-posta veya şifre yanlış.','auth/user-not-found':'E-posta veya şifre yanlış.','auth/invalid-email':'E-posta adresi geçerli değil.','auth/email-already-in-use':'Bu e-posta ile zaten bir kurum hesabı var. Giriş yapın.','auth/weak-password':'Şifre en az 8 karakter olmalı.','auth/too-many-requests':'Çok fazla deneme yapıldı. Biraz sonra tekrar deneyin.','auth/network-request-failed':'İnternet bağlantısı yok. Bağlanıp tekrar deneyin.','permission-denied':'Bu veriye erişim izni yok.','unavailable':'Sunucuya ulaşılamıyor. İnternet bağlantınızı kontrol edin.','kod/gecersiz':'Kod yanlış, kullanılmış ya da süresi dolmuş. Yöneticiden yeni kod isteyin.','kod/yonetici':'Bu telefon zaten yönetici hesabıyla bağlı.','auth/operation-not-allowed':'Kodla bağlanma henüz açılmamış (Firebase anonim giriş kapalı).','auth/admin-restricted-operation':'Kodla bağlanma henüz açılmamış (Firebase anonim giriş kapalı).'};
@@ -586,7 +564,6 @@ E.odul = v => { const o = ogr(v.id); if (!o) return E.giris(v); const s = sevBul
   return `<div class="pul2 ${ac?'':'yok'} ${x.no===s.no?'simdi':''}"><div class="ic" style="--c:${c};--t:${yaziR(c)}"><small style="font-weight:700">SEVİYE ${x.no}</small>${em(ac ? SEV_EM[k] : '🔒')}<strong>${x.ad}</strong><small>${ac ? (x.no===s.no ? 'Şu an buradasın' : 'Kazanıldı') : x.esik + ' puanda'}</small></div></div>`; }).join('')}</div>
  <div class="panel" style="padding:18px;margin-top:24px"><h3 style="font-size:22px;margin-bottom:6px">Nasıl puan kazanırım?</h3>${pr('check-circle','İlk denemede doğru cevap','+'+P_ILK)}${pr('lightbulb','İpucundan sonra doğru cevap','+'+P_IPUCU)}${pr('trophy','Testteki tüm sorular ilk seferde doğru','+'+P_TAM)}${pr('footprints','Bir dersi ilk kez sonuna kadar izlemek','+'+P_DERS)}</div>`; };
 
-/* ---- giriş ekranları ---- */
 const pinEkran = a => `<div style="text-align:center"><h3 style="font-size:22px">${a}</h3><div class="nok ${pinHata?'salla':''}" style="margin:18px 0 6px">${[0,1,2,3].map(k => `<i class="${k<pinGir.length?'on':''}"></i>`).join('')}</div><div class="small" style="color:#D2663F;min-height:24px">${pinHata ? (kilitKalan() ? `Çok fazla yanlış deneme. ${kilitKalan()} saniye bekleyin.` : 'Şifre yanlış, tekrar deneyin.') : ''}</div>
  <div class="pin">${['1','2','3','4','5','6','7','8','9','','0','sil'].map(t => t === '' ? '<span></span>' : `<button class="b ${t==='sil'?'k-kir':''}" data-a="pin" data-x="${t}" aria-label="${t==='sil'?'Sil':t}">${t==='sil'?ph('backspace')+'<span style="font:700 17px Atkinson Hyperlegible,sans-serif">Sil</span>':t}</button>`).join('')}</div></div>`;
 E.ogrgiris = v => { v.d = 'defter'; v.ac = () => { pinGir = ''; pinHata = false; };
@@ -594,7 +571,6 @@ E.ogrgiris = v => { v.d = 'defter'; v.ac = () => { pinGir = ''; pinHata = false;
  const t = db.ogretmen.find(x => x.id === v.t); if (!t) { v.t = null; return E.ogrgiris(v); } return `<div class="defter-bas">${yuv('arrow-left','k-ink','geri','Geri')}<div><h2>${esc(t.ad)}</h2><p class="small" style="margin:2px 0 0">Şifrenizi girin</p></div></div><div class="kagit" style="border-radius:18px">${pinEkran('4 haneli öğretmen şifreniz')}</div>`; };
 E.yongiris = v => { v.d = 'defter'; v.ac = () => { pinGir = ''; pinHata = false; }; return `<div class="defter-bas">${yuv('arrow-left','k-ink','geri','Geri')}<div><h2>Yönetici girişi</h2><p class="small" style="margin:2px 0 0">Yönetim paneline erişim</p></div></div><div class="kagit" style="border-radius:18px">${pinEkran('4 haneli yönetici şifresi')}</div>`; };
 
-/* ---- öğretmen ---- */
 function ogrSatir(o, alt){ const ot = oturumlar(o.id), n = ot.reduce((a,t) => a+t.n, 0), b = n ? ot.reduce((a,t) => a+t.d, 0)/n : 0, s = sevBul(o.xp);
  return `<button class="satir" data-a="detay" data-x="${o.id}">${avatar(o.ad,o.renk,50)}<span style="flex:1;display:block"><strong style="font-size:19px">${esc(o.ad)}</strong> <span class="small">· Seviye ${s.no}, ${s.ad} · ${o.xp} puan</span>${alt ? `<span class="small" style="display:block;color:#6C4A7E">${esc(alt)}</span>` : ''}<span style="display:block;margin:6px 0 3px;max-width:340px">${cubuk(b,'#2B7A78',12)}</span><span class="small">Başarı %${Math.round(b*100)} · ${ot.length} test${ot[0] ? ' · Son: ' + tarih(ot[0].t) : ' · henüz test yok'}</span></span>${mini(ot.slice(0,6).reverse().map(t => t.d/t.n))}</button>`; }
 const sayK = (b,d) => `<div><b>${d}</b><span>${b}</span></div>`;
@@ -628,7 +604,6 @@ E.detay = v => { v.d = 'defter'; const o = ogr(v.id); if (!o) { yigin.pop(); ret
  <h3 class="bas">Öğretmen notu</h3><div class="kagit" style="border-radius:18px"><label class="alan"><span>Bu öğrenci hakkında notlarınız</span><textarea id="notalan" rows="3">${esc(o.not || '')}</textarea></label>${btn(v.kayit ? 'Kaydedildi' : 'Notu kaydet', v.kayit ? 'k-yap' : 'k-den', 'notkaydet', o.id, 'floppy-disk')}</div>
  <div style="margin-top:16px">${btn('İlerlemeyi sıfırla','k-kir','sifirlaSor',o.id,'arrow-counter-clockwise')}</div>`; };
 
-/* ---- yönetim ---- */
 E.yonetim = v => { v.d = 'defter'; v.tab = v.tab || 0; const T = ['Genel','Öğretmenler','Öğrenciler','Ayarlar'];
  let h = `<div class="defter-bas">${yuv('sign-out','k-kir','geri','Çıkış')}<div><h2>Yönetim dosyası</h2><p class="small" style="margin:2px 0 0">Öğretmenler, öğrenciler ve ayarlar</p></div></div><div class="sekmeler" role="tablist">${T.map((t,i) => `<button role="tab" aria-selected="${i===v.tab}" class="${i===v.tab?'on':''}" data-a="tab" data-x="${i}">${t}</button>`).join('')}</div><div class="kagit">`;
  if (v.tab === 0) { const c = db.cevap.length, ilk = db.cevap.filter(x => x.r === 2).length, ku = {}; db.oturum.forEach(t => ku[t.m] = (ku[t.m] || 0) + 1); const mx = Math.max(1, ...Object.values(ku));
@@ -649,7 +624,6 @@ E.yonetim = v => { v.d = 'defter'; v.tab = v.tab || 0; const T = ['Genel','Öğr
   <h3 style="font-size:21px;margin-top:22px">${window.Bulut && window.Bulut.yonetici ? 'Yönetici hesabı' : 'Bu telefon'}</h3><p class="small" style="margin:0 0 8px">${window.Bulut && window.Bulut.yonetici ? esc(window.Bulut.eposta) : 'Katılım koduyla bağlı.'}</p>${btn(window.Bulut && window.Bulut.yonetici ? 'Hesaptan çık' : 'Bu telefonu okuldan ayır','k-kir','hesapSor','','sign-out')}`;
  return h + '</div>'; };
 
-/* ---------------- diyaloglar ---------------- */
 const onay = (b, m, y, is) => { modal = () => `<h3 style="font-size:23px">${b}</h3><p>${m}</p><div class="alt">${btn('Vazgeç','w','kapat')}${btn(y,'k-kir w','onayla')}</div>`; modal.is = is; ciz(); };
 let secRenk = 0, secT = null;
 function ogrEkle(tid){ secRenk = 0; secT = tid || db.ogretmen[0]?.id || null; const sabit = !!tid;
@@ -658,9 +632,7 @@ function ogrEkle(tid){ secRenk = 0; secT = tid || db.ogretmen[0]?.id || null; co
  ${sabit ? '<p class="small">Öğrenciye 4 haneli bir şifre otomatik verilir; şifreyi yönetici değiştirebilir.</p>' : `<label class="alan"><span>Öğrencinin 4 haneli şifresi</span><input id="mpin" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(modal.pin || yeniPin())}"></label>`}
  <p class="small" id="merr" style="color:#D2663F"></p><div class="alt">${btn('Vazgeç','w','kapat')}${btn('Kaydet','k-yap w','ogrKaydet')}</div>`; ciz(); }
 
-/* ---------------- olaylar ---------------- */
 const $ = id => document.getElementById(id);
-/* Öğrenci başka bir telefondan silindiyse açık ekran/pencere ona yazmaya çalışmasın */
 const ogrYok = () => { modal = null; sus(); tostGoster('Bu öğrenci başka bir telefondan silinmiş.'); yigin = [{s:'giris'}]; ciz(true); };
 const A = {
  geri, git: x => git({s:x}), ana: x => git({s:'ogrpin', id:+x}), selam: () => konus(simdi().selam, true),
@@ -771,11 +743,6 @@ ciz(true);
 }
 </script>
 <script type="module">
-/* Adım Adım — Firebase bağlantısı
-   Okulu yalnızca yönetici e-posta ile kurar (kurum kimliği = yöneticinin uid'i).
-   Diğer telefonlar e-posta/şifre girmez: anonim oturum açar ve yöneticinin ürettiği
-   tek kullanımlık katılım koduyla okula üye olur (kurumlar/{k}/uyeler/{uid}).
-   Bu modül uygulamaya window.Bulut arayüzünü verir; uygulama window.AdimApp ile durum alır. */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
   sendPasswordResetEmail, signInAnonymously, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
@@ -804,7 +771,6 @@ const kayitliKurum = () => { try { return localStorage.getItem(KURUM_ANAHTAR); }
 const kurumYaz = k => { try { k ? localStorage.setItem(KURUM_ANAHTAR, k) : localStorage.removeItem(KURUM_ANAHTAR); } catch (e) {} };
 const yonetici = () => !!auth.currentUser && !auth.currentUser.isAnonymous;
 
-/* Uygulama verisini Firestore belgelerine çevirir: anahtar = "koleksiyon/id" */
 function belgeler(db) {
   const m = new Map();
   if (db.ayar && db.ayar.pin) m.set('ayar/genel', temiz({ pin: db.ayar.pin, tuz: String(db.ayar.tuz || ''), sesli: db.ayar.sesli !== false,
@@ -822,7 +788,6 @@ function belgeler(db) {
   return m;
 }
 
-/* Sunucu belgelerinden uygulama verisini kurar */
 function dbKur(ayar, kol) {
   const db = { ayar: { pin: null, tuz: '', sesli: true, acik: false }, ogretmen: [], ogrenci: [], oturum: [], cevap: [], ders: {} };
   if (ayar) Object.assign(db.ayar, ayar);
@@ -857,7 +822,6 @@ async function yukle() {
   return db;
 }
 
-/* Diğer telefonlardaki değişiklikleri canlı alır */
 function dinle() {
   const durum = { ayar: null, kol: Object.fromEntries(KOL.map(k => [k, new Map()])), hazir: new Set() };
   const yay = () => {
@@ -883,7 +847,6 @@ function dinle() {
 }
 function dinlemeyiBirak() { dinleyiciler.forEach(f => { try { f(); } catch (e) {} }); dinleyiciler = []; yayBekliyor = null; }
 
-/* Yönetici bu telefonu okuldan çıkarırsa */
 let kalkti = false;
 async function erisimKalkti() {
   if (kalkti) return; kalkti = true;
@@ -892,7 +855,6 @@ async function erisimKalkti() {
   setTimeout(() => { kalkti = false; }, 1500);
 }
 
-/* Değişen belgeleri gönderir (yalnızca farklar) */
 async function gonder() {
   zaman = 0;
   if (!kid || !sonDb) return;
@@ -928,7 +890,6 @@ window.Bulut = {
   async kayitOl(ep, sf, ad) { kurumYaz(null); kurumAdi = String(ad || '').trim().slice(0, 80); await createUserWithEmailAndPassword(auth, ep, sf); },
   async sifreSifirla(ep) { await sendPasswordResetEmail(auth, ep); },
 
-  /* Katılım kodu: 8 karakter, 15 dakika geçerli, tek kullanımlık */
   async kodUret() {
     const a = new Uint32Array(8); crypto.getRandomValues(a);
     const kod = [...a].map(x => KOD_HARF[x % KOD_HARF.length]).join('');
@@ -972,7 +933,7 @@ onAuthStateChanged(auth, async u => {
   if (!u) { kid = null; if (uyg()) uyg().durum('kurum'); return; }
   if (u.isAnonymous) {
     const k = kayitliKurum();
-    if (!k) { kid = null; if (uyg()) uyg().durum('kurum'); return; }   // katil() kendisi açar
+    if (!k) { kid = null; if (uyg()) uyg().durum('kurum'); return; }
     kid = k;
   } else kid = u.uid;
   await ac();
